@@ -38,6 +38,12 @@ class RuntimeSettingsTest {
   var unsafe=JSON.readTree("{\"features\":{\"constructor\":true}}");
   assertThrows(IllegalArgumentException.class,()->SDKConfig.builder().runSettings(unsafe).build());
  }
+ @Test void forwardsRunControlsAsSeparateArguments() {
+  var config = SDKConfig.builder().noDaemon(true).syncSettings(false).searchEngine("brave").maxRequests(4)
+      .maxDurationSeconds(60).profile("review").settingOverrides(java.util.List.of("ui.theme=aurora"))
+      .allowedTools(java.util.List.of("read_file", "run_command(git:*)")).disallowedTools(java.util.List.of("delete_path")).build();
+  assertEquals(java.util.List.of("--mode", "rpc", "--no-daemon", "--sync-settings", "false", "--search-engine", "brave", "--max-requests", "4", "--max-duration", "60", "--profile", "review", "--set", "ui.theme=aurora", "--allowed-tools", "read_file", "--allowed-tools", "run_command(git:*)", "--disallowed-tools", "delete_path"), config.toBuilder().build().cliArgs());
+ }
  @Test void translatesSessionReferencesToCurrentRpcStartup() {
   assertEquals(java.util.List.of("--mode","rpc","--sdk-session-reference","saved"),SDKConfig.builder().sessionId("saved").persistSession(true).build().cliArgs());
   assertEquals(java.util.List.of("--mode","rpc","--sdk-resume-last"),SDKConfig.builder().resume(true).build().cliArgs());

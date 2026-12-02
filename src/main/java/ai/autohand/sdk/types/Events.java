@@ -9,6 +9,15 @@ import java.util.LinkedHashMap;
 
 /** Concrete event records emitted by the SDK. */
 public final class Events {
+    /** Wire fields for autohand.updateAvailable. */
+    public record UpdateAvailableEvent(String currentVersion, String latestVersion, String channel, String updateCommand, String releaseUrl) implements Event {}
+
+    /** Wire fields for autohand.skillAttachment. */
+    public record SkillAttachmentEvent(JsonNode receipt, String timestamp) implements Event {}
+
+    /** Wire fields for autohand.hook.programStatus. */
+    public record HookProgramStatusEvent(String state, String timestamp, String id, String app, String title, String message, String kind, Integer progress) implements Event {}
+
     private Events() {
     }
 

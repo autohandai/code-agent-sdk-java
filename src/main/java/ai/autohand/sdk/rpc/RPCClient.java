@@ -657,6 +657,30 @@ public final class RPCClient {
                     ? new Events.UnknownEvent(method, params, timestamp)
                     : new Events.StepEndEvent(params.path("stepId").textValue(),
                     MAPPER.convertValue(params.get("step"), AgentStep.class), timestamp);
+            case "autohand.updateAvailable" -> params.path("currentVersion").isTextual() && params.path("latestVersion").isTextual() && params.path("channel").isTextual() && params.path("updateCommand").isTextual()
+                    ? new Events.UpdateAvailableEvent(
+                            params.path("currentVersion").asText(null),
+                            params.path("latestVersion").asText(null),
+                            params.path("channel").asText(null),
+                            params.path("updateCommand").asText(null),
+                            params.path("releaseUrl").asText(null))
+                    : new Events.UnknownEvent(method, params, timestamp);
+            case "autohand.skillAttachment" -> params.path("receipt").isObject() && params.path("timestamp").isTextual()
+                    ? new Events.SkillAttachmentEvent(
+                            params.get("receipt").deepCopy(),
+                            params.path("timestamp").asText(null))
+                    : new Events.UnknownEvent(method, params, timestamp);
+            case "autohand.hook.programStatus" -> params.path("state").isTextual() && params.path("timestamp").isTextual()
+                    ? new Events.HookProgramStatusEvent(
+                            params.path("state").asText(null),
+                            params.path("timestamp").asText(null),
+                            params.path("id").asText(null),
+                            params.path("app").asText(null),
+                            params.path("title").asText(null),
+                            params.path("message").asText(null),
+                            params.path("kind").asText(null),
+                            params.path("progress").isIntegralNumber() ? params.get("progress").intValue() : null)
+                    : new Events.UnknownEvent(method, params, timestamp);
             case "autohand.agentStart" -> new Events.AgentStartEvent(
                     text(params, "sessionId", "session_id", null),
                     text(params, "model", null),

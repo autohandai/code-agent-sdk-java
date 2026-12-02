@@ -27,5 +27,8 @@ public sealed interface Event permits Events.AgentStartEvent, Events.AgentEndEve
         Events.McpInvocationRequestEvent,
         Events.McpToolsChangedEvent,
         Events.LearnProgressEvent,
+        Events.UpdateAvailableEvent,
+        Events.SkillAttachmentEvent,
+        Events.HookProgramStatusEvent,
         Events.ErrorEvent, Events.UnknownEvent {
 }

@@ -37,6 +37,15 @@ public final class SDKConfig {
     private final Boolean resume;
     private final Boolean continueSession;
     private final Boolean bare;
+    private final Boolean noDaemon;
+    private final Boolean syncSettings;
+    private final String searchEngine;
+    private final Integer maxRequests;
+    private final Integer maxDurationSeconds;
+    private final String profile;
+    private final List<String> settingOverrides;
+    private final List<String> allowedTools;
+    private final List<String> disallowedTools;
     private final Boolean idleLogout;
     private final String fork;
     private final String systemPromptFile;
@@ -102,6 +111,15 @@ public final class SDKConfig {
         this.resume = builder.resume;
         this.continueSession = builder.continueSession;
         this.bare = builder.bare;
+        this.noDaemon = builder.noDaemon;
+        this.syncSettings = builder.syncSettings;
+        this.searchEngine = builder.searchEngine;
+        this.maxRequests = builder.maxRequests;
+        this.maxDurationSeconds = builder.maxDurationSeconds;
+        this.profile = builder.profile;
+        this.settingOverrides = builder.settingOverrides;
+        this.allowedTools = builder.allowedTools;
+        this.disallowedTools = builder.disallowedTools;
         this.idleLogout = builder.idleLogout;
         this.fork = blankToNull(builder.fork);
         this.systemPromptFile = blankToNull(builder.systemPromptFile);
@@ -180,6 +198,15 @@ public final class SDKConfig {
                 .resume(resume)
                 .continueSession(continueSession)
                 .bare(bare)
+                .noDaemon(noDaemon)
+                .syncSettings(syncSettings)
+                .searchEngine(searchEngine)
+                .maxRequests(maxRequests)
+                .maxDurationSeconds(maxDurationSeconds)
+                .profile(profile)
+                .settingOverrides(settingOverrides)
+                .allowedTools(allowedTools)
+                .disallowedTools(disallowedTools)
                 .idleLogout(idleLogout)
                 .fork(fork)
                 .systemPromptFile(systemPromptFile)
@@ -215,6 +242,15 @@ public final class SDKConfig {
 
         addFlag(args, "--ephemeral", ephemeral);
         addFlag(args, "--bare", bare);
+        addFlag(args, "--no-daemon", noDaemon);
+        addOption(args, "--sync-settings", syncSettings);
+        addOption(args, "--search-engine", searchEngine);
+        addOption(args, "--max-requests", maxRequests);
+        addOption(args, "--max-duration", maxDurationSeconds);
+        addOption(args, "--profile", profile);
+        for (String value : settingOverrides) addOption(args, "--set", value);
+        for (String value : allowedTools) addOption(args, "--allowed-tools", value);
+        for (String value : disallowedTools) addOption(args, "--disallowed-tools", value);
         addFlag(args, "--unrestricted", unrestricted);
         addFlag(args, "--auto-mode", autoMode);
         addFlag(args, "--auto-skill", autoSkill);
@@ -425,6 +461,15 @@ public final class SDKConfig {
         private Boolean resume;
         private Boolean continueSession;
         private Boolean bare;
+        private Boolean noDaemon;
+        private Boolean syncSettings;
+        private String searchEngine;
+        private Integer maxRequests;
+        private Integer maxDurationSeconds;
+        private String profile;
+        private List<String> settingOverrides = List.of();
+        private List<String> allowedTools = List.of();
+        private List<String> disallowedTools = List.of();
         private Boolean idleLogout;
         private String fork;
         private String systemPromptFile;
@@ -626,6 +671,51 @@ public final class SDKConfig {
 
         public Builder continueSession(Boolean continueSession) {
             this.continueSession = continueSession;
+            return this;
+        }
+
+        public Builder noDaemon(Boolean noDaemon) {
+            this.noDaemon = noDaemon;
+            return this;
+        }
+
+        public Builder syncSettings(Boolean syncSettings) {
+            this.syncSettings = syncSettings;
+            return this;
+        }
+
+        public Builder searchEngine(String searchEngine) {
+            this.searchEngine = searchEngine;
+            return this;
+        }
+
+        public Builder maxRequests(Integer maxRequests) {
+            this.maxRequests = maxRequests;
+            return this;
+        }
+
+        public Builder maxDurationSeconds(Integer maxDurationSeconds) {
+            this.maxDurationSeconds = maxDurationSeconds;
+            return this;
+        }
+
+        public Builder profile(String profile) {
+            this.profile = profile;
+            return this;
+        }
+
+        public Builder settingOverrides(List<String> settingOverrides) {
+            this.settingOverrides = List.copyOf(settingOverrides);
+            return this;
+        }
+
+        public Builder allowedTools(List<String> allowedTools) {
+            this.allowedTools = List.copyOf(allowedTools);
+            return this;
+        }
+
+        public Builder disallowedTools(List<String> disallowedTools) {
+            this.disallowedTools = List.copyOf(disallowedTools);
             return this;
         }
 
